@@ -21,7 +21,7 @@ RUN java -Djarmode=tools -jar build/libs/axion-rails-simulator.jar \
     extract --layers --destination extracted
 
 # Distroless, `nonroot` variant: the Java runtime only, running as user 65532.
-FROM gcr.io/distroless/java25-debian13:nonroot@sha256:59bbb349c9752fc57b75744b41b1614c9dabe8bb4869523aabd5a4288f6c09a0
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:4618e7a1a1f5177222985347e1ffd503076f6be5837b89c8fd02800bd8551bde
 WORKDIR /app
 COPY --from=build /workspace/extracted/dependencies/ ./
 COPY --from=build /workspace/extracted/spring-boot-loader/ ./
