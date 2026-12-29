@@ -8,7 +8,7 @@
 #
 # Base images are pinned by digest; Dependabot bumps tag and digest together.
 
-FROM eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c AS build
+FROM eclipse-temurin:25-jdk-noble@sha256:4b8048a40721206a8880e8cd3a6a699fb3d94be4afb5c8ff587bbd8b303149a1 AS build
 WORKDIR /workspace
 COPY . .
 # Tests run in CI before an image is built, so this stage only packages the
@@ -27,7 +27,7 @@ RUN java -Djarmode=tools -jar build/libs/axion-core.jar \
 # Distroless: the Java runtime and nothing else, no shell and no package
 # manager, so an attacker who gets in finds no tools. The `nonroot` variant
 # runs as user 65532, never as root.
-FROM gcr.io/distroless/java25-debian13:nonroot@sha256:59bbb349c9752fc57b75744b41b1614c9dabe8bb4869523aabd5a4288f6c09a0
+FROM gcr.io/distroless/java25-debian13:nonroot@sha256:1824306a43ade0e23658a606e8b6bd4422778a5e5d437cfc7c4035dce32396ca
 WORKDIR /app
 COPY --from=build /workspace/extracted/dependencies/ ./
 COPY --from=build /workspace/extracted/spring-boot-loader/ ./
